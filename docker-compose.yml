@@ -1,0 +1,27 @@
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: jornadas-medicas-db
+    restart: unless-stopped
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: jornadas_medicas
+      MARIADB_USER: jornadas_app
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:3307:3306"
+
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+    networks:
+      - jornadas_medicas_net
+
+volumes:
+  mariadb_data:
+
+networks:
+  jornadas_medicas_net:
+    driver: bridge
